@@ -24,6 +24,7 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  overflow-x: hidden;
   color: var(--text);
   font-family: var(--font-body), "Microsoft YaHei", sans-serif;
   background:
@@ -275,7 +276,12 @@ h1 {
 
 .hero-art {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-height: 600px;
+  padding: 34px 22px;
+  isolation: isolate;
   animation: rise 0.9s ease 0.12s both;
 }
 
@@ -290,7 +296,8 @@ h1 {
 }
 
 .hero-card.main {
-  inset: 70px 18px 40px 38px;
+  inset: 72px 18px 42px 38px;
+  z-index: 1;
   overflow: hidden;
   padding: 28px;
   background:
@@ -533,31 +540,51 @@ h1 {
 }
 
 .float-card {
-  padding: 18px 20px;
+  padding: 20px 22px;
+  z-index: 2;
+  max-width: 240px;
+  background: rgba(255, 252, 247, 0.88);
+  box-shadow: 0 22px 42px rgba(121, 77, 47, 0.16);
+}
+
+.float-card::before {
+  content: "";
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  width: 44px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--brand), rgba(118, 200, 183, 0.92));
 }
 
 .float-card.top {
-  top: 8px;
+  top: 12px;
   right: 0;
+  left: auto;
   width: 220px;
+  transform: none;
 }
 
 .float-card.bottom {
-  bottom: 0;
   left: 0;
-  width: 240px;
+  right: auto;
+  bottom: 0;
+  width: 248px;
+  transform: none;
 }
 
 .float-card strong {
   display: block;
-  margin-bottom: 6px;
-  font-size: 1.1rem;
+  margin-bottom: 10px;
+  padding-top: 10px;
+  font-size: 1.12rem;
 }
 
 .float-card span {
   color: var(--muted);
   font-size: 0.94rem;
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 section {
@@ -921,8 +948,8 @@ h2 {
 }
 
 .reveal {
-  opacity: 0;
-  transform: translateY(28px);
+  opacity: 1;
+  transform: translateY(0);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
@@ -1027,12 +1054,26 @@ h2 {
 
   .hero-art {
     min-height: 460px;
+    padding: 20px 8px;
   }
 
   .float-card.top,
   .float-card.bottom {
-    width: 180px;
+    width: 172px;
     padding: 14px 16px;
+    transform: none;
+  }
+
+  .float-card.top {
+    top: 12px;
+    right: 2px;
+    left: auto;
+  }
+
+  .float-card.bottom {
+    left: 2px;
+    right: auto;
+    bottom: 18px;
   }
 
   .pet {
